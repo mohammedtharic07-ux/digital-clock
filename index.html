@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<head>
+<style>
+body {
+background-color: black;
+display: flex;
+justify-content: center;
+align-items: center;
+height: 90vh;
+font-family: 'Arial', sans-serif;
+border: 5px solid white;
+border-radius: 10px;
+padding: 10px;
+}
+#clock{
+font-size: 80px;
+white-space: nowrap;
+}  
+
+.inner-box {
+    width: 459px;
+    height: 135px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    font-size: 40px;
+    background-color: rgb(176, 203, 216);
+    padding: 20px;
+    border: 3px solid rgb(244, 247, 247);
+}
+
+.outer-box {
+    width: 500px;
+    height: 170px;
+    border: 4px solid rgb(222, 230, 224);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 15px;
+    padding: 25px;
+    background-color: #00ffff; /* GAP COLOR */
+    animation: neonPulse 2s infinite alternate;
+}
+
+@keyframes neonPulse {
+    0% {
+        box-shadow:
+            0 0 10px #00ffff,
+            0 0 20px #00ffff,
+            0 0 30px #00ffff;
+    }
+    100% {
+        box-shadow:
+            0 0 20px #00ffff,
+            0 0 40px #00ffff,
+            0 0 60px #00ffff,
+            0 0 70px #00ffff;
+    }
+}
+
+
+</style>
+
+</head>
+<body>
+ 
+  <div class="outer-box">
+    <div class="inner-box">
+        <h1 id="clock"></h1>
+    </div>
+</div>
+   <script>   
+function randomColor(){
+let randomColor = '#'+Math.floor(Math.random()*16777215).toString(16);
+return randomColor;
+}
+
+function updateclock(){
+let now = new Date();
+let Hours = now.getHours().toString().padStart(2,'0');  
+let Minutes = now.getMinutes().toString().padStart(2,'0'); 
+let Seconds = now.getSeconds().toString().padStart(2,'0');
+
+// AM / PM 
+    let ampm = Hours >= 12 ? "PM" : "AM";
+
+    // 24-hour → 12-hour convert
+    Hours = Hours % 12;
+    Hours = Hours ? Hours : 12;  
+
+    Hours = Hours.toString().padStart(2,'0');
+    let time = Hours + ':' + Minutes + ':' + Seconds+ ' '+ ampm;
+document.getElementById('clock').innerHTML = time;
+document.body.style.color = randomColor();
+
+
+}
+setInterval (updateclock, 1000)
+updateclock();
+</script>
+
+
+</body>
+</html>
